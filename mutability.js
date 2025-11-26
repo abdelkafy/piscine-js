@@ -3,8 +3,8 @@ const person = {
   age: 77,
   country: 'US',
 }
-samePerson=person
-clone1={...person} 
-clone2={...person}
+const samePerson=person
+const clone1={...person} 
+const clone2={...person}
 person.age++
 person.age='FR'
