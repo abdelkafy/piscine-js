@@ -11,9 +11,5 @@ function last(arg) {
     return arg[arg.length - 1]
 }
 function kiss(arg) {
-    if (arg.length <= 1) {
-        return undefined
-    }
-
     return [arg[arg.length - 1],arg[0]]
 }
