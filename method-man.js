@@ -12,6 +12,6 @@ function whisper(str) {
 }
 function capitalize(str) {
     let capitalized = ""+str[0].toUpperCase()
-    capitalized+=str.slice(1)+"".toLowerCase()
+    capitalized+=(str.slice(1)+"").toLowerCase()
     return capitalized
 }
