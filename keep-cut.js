@@ -14,11 +14,9 @@ function keepLast(str){
     return str.slice(str.length-2,str.length)
 }
 function keepFirstLast(str){
-    if (str.length>2){
+    if (str.length>=4){
         return (keepFirst(str))+(keepLast(str))
     }
-    return str.slice(0,1)+str.slice(1)
+    return str
 }
 
-
-console.log(keepFirstLast('af'));
