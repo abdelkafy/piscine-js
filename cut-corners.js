@@ -55,7 +55,7 @@ function trunc(num) {
         checker.number = -checker.number
         checker.float = -checker.float
     }
-    return num > 0 ? checker : -getInteger(-num).number;
+    return num > 0 ? checker.number : -getInteger(-num).number;
 }
 function getInteger(num) {
     let intinfo = {}
@@ -91,3 +91,8 @@ function getsequence(num) {
         }
     }
 }
+const nums = [3.7, -3.7, 3.1, -3.1]
+console.log(nums.map(round))
+console.log(nums.map(floor))
+console.log(nums.map(trunc))
+console.log(nums.map(ceil))
