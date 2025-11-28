@@ -9,9 +9,9 @@ function round(num) {
         checker = getInteger(-num)
 
         checker.number = -checker.number
-        checker.float = -checker.float
+        checker.float = checker.float
     }
-    console.log(checker);
+    
 
     return checker.float >= 0.5 ? num > 0 ? checker.number + 1 : checker.number - 1 : checker.number;
 }
@@ -28,7 +28,7 @@ function ceil(num) {
         checker.number = -checker.number
         checker.float = -checker.float
     }
-    return checker.Number > 0 ? checker.number + 1 : checker.number
+    return checker.number > 0 ? checker.number + 1 : checker.number
 }
 function floor(num) {
     if (Number.isInteger(num)) {
@@ -91,5 +91,3 @@ function getsequence(num) {
         }
     }
 }
-
-console.log(round(-3.1))
