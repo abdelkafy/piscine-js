@@ -39,4 +39,3 @@ function getInteger(num){
         index ++
     }
 }
-
