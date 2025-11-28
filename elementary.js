@@ -46,7 +46,7 @@ function modulo(a, b) {
         a -= b
         res++
     }
-    return a
+    return (flag1 && flag2) || (!flag1 && !flag2) ? a : -a;
 }
 
-console.log(modulo(34, 78));
+console.log(modulo(123, -22));
