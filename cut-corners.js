@@ -22,20 +22,40 @@ function floor(num) {
     return getInteger(num) < 0 ? getInteger(num) - 1 : getInteger(num)
 }
 function trunc(num) {
-     if (Number.isInteger(num)){
-        return num
-    }
-    return getInteger(num)
+    return num>0? getInteger(num):-getInteger(-num).number;
 }
 function getInteger(num){
-    let index =0
-    let fin=false
-    while (!fin){
-        if (index<=num && index+1>num){
-            return index
-        }else if (index<=-num && index+1>-num){
-            return -index
+    let intinfo={}
+    let newarr =[]
+    while (num>1){
+        let test=num
+        let index =0
+        while (test>=10){
+            test/=10
+            index++
         }
-        index ++
+        newarr.push(getsequence(test))
+        num=num-(getsequence(test)*(10**index))
     }
+
+    let finalnum=0
+    while (newarr.length>0){
+        finalnum=finalnum*10+newarr[0]
+       
+        newarr.shift(newarr)
+    }
+
+    intinfo.number=finalnum
+    intinfo.float=num
+   
+    return intinfo
+    
 }
+function getsequence(num){
+ for (let i=0;i<10;i++){
+    if (num>=i && num<i+1){
+        return i
+    }
+ }
+}
+
