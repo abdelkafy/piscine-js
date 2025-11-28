@@ -1,22 +1,55 @@
-function multiply(a,b){
-    let res=0;
-    while (b>0){
-        res+=a
+function multiply(a, b) {
+    let res = 0;
+    flag = (b < 0);
+    if (flag) {
+        b = -b
+    }
+    while (b > 0) {
+        res += a
         b--
     }
-    return res
+    return flag ? -res : res;
 }
-function divide(a,b){
-   let res=0
-   while (a>b){
-    a-=b
-    res++
-   }
-   return res
+function divide(a, b) {
+    if (b == 0) {
+        return Infinity
+    }
+    let res = 0
+    let flag1 = (a < 0)
+    if (flag1) {
+        a = -a
+    }
+    let flag2 = (b < 0)
+    if (flag2) {
+        b = -b
+    }
+    while (a >= b) {
+        a -= b
+        res++
+    }
+    return (flag1 && flag2) || (!flag1 && !flag2) ? res : -res;
 }
-function modulo(a,b){
-    while (a>b){
-    a-=b
-   }
-   return a
+function modulo(a, b) {
+    if (b == 0) {
+        return NaN
+    }
+    if (a < b) {
+        return b
+    }
+    let res = 0
+    let flag1 = (a < 0)
+    if (flag1) {
+        a = -a
+    }
+    let flag2 = (b < 0)
+    if (flag2) {
+        b = -b
+    }
+    while (a >= b) {
+        a -= b
+        res++
+    }
+    return a
 }
+
+console.log(modulo(0, 5));
