@@ -46,6 +46,9 @@ function floor(num) {
     return checker.number < 0 ? checker.number - 1 : checker.number
 }
 function trunc(num) {
+     if (Number.isInteger(num)) {
+        return num
+    }
     let checker = {}
     if (num >= 0) {
         checker = getInteger(num)
@@ -91,3 +94,4 @@ function getsequence(num) {
         }
     }
 }
+
