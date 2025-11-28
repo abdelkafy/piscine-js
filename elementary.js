@@ -1,6 +1,6 @@
 function multiply(a, b) {
     let res = 0;
-    flag = (b < 0);
+    let flag = (b < 0);
     if (flag) {
         b = -b
     }
