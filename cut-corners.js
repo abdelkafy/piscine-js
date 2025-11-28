@@ -18,11 +18,11 @@ function getInteger(num){
     while (!fin){
         if (index<=num && index+1>=num){
             return index
-        }else if (index<=-num && index-1>=num){
-            return index
+        }else if (index<=-num && index+1>=-num){
+            return -index
         }
         index ++
     }
-    return index
+    
 }
-console.log(round(5.5));
+console.log(round(-5.5));
