@@ -33,9 +33,6 @@ function modulo(a, b) {
     if (b == 0) {
         return NaN
     }
-    if (a < b) {
-        return b
-    }
     let res = 0
     let flag1 = (a < 0)
     if (flag1) {
@@ -52,4 +49,4 @@ function modulo(a, b) {
     return a
 }
 
-console.log(modulo(0, 5));
+console.log(modulo(34, 78));
