@@ -13,7 +13,7 @@ function ceil(num) {
     if (Number.isInteger(num)){
         return num
     }
-    return getInteger(num) < 0 ? getInteger(num) + 1 : getInteger(num)
+    return getInteger(num) < 0 ? getInteger(num)  : getInteger(num)
 }
 function floor(num) {
      if (Number.isInteger(num)){
