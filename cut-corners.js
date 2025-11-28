@@ -3,22 +3,43 @@ function round(num) {
         return num
     }
     let checker = getInteger(num)
+    if (num<0){
+        checker.number=-checker.number
+        checker.float=-checker.float
+    }
+    console.log(checker);
+    
     return checker.float >= 0.5 ? num > 0 ? checker.number + 1 : checker.number - 1 : checker.number;
 }
 function ceil(num) {
     if (Number.isInteger(num)){
         return num
     }
-    return getInteger(num).Number > 0 ? getInteger(num).number + 1 : getInteger(num).number
+    let checker = getInteger(num)
+     if (num<0){
+        checker.number=-checker.number
+        checker.float=-checker.float
+    }
+    return checker.Number > 0 ? checker.number + 1 : checker.number
 }
 function floor(num) {
      if (Number.isInteger(num)){
         return num
     }
-    return getInteger(num).number < 0 ? getInteger(num).number - 1 : getInteger(num).number
+    let checker = getInteger(num)
+     if (num<0){
+        checker.number=-checker.number
+        checker.float=-checker.float
+    }
+    return checker.number < 0 ? checker.number - 1 : checker.number
 }
 function trunc(num) {
-    return num>0? getInteger(num):-getInteger(-num).number;
+     let checker = getInteger(num)
+     if (num<0){
+        checker.number=-checker.number
+        checker.float=-checker.float
+    }
+    return num>0? checker:-getInteger(-num).number;
 }
 function getInteger(num){
     let intinfo={}
@@ -55,3 +76,4 @@ function getsequence(num){
  }
 }
 
+console.log(round(-3.1))
