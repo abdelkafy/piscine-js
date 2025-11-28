@@ -1,4 +1,7 @@
 function round(num) {
+     if (Number.isInteger(num)){
+        return num
+    }
     let checker = getInteger(num)
     let comp = num - (checker)
     if (comp<0){
@@ -7,12 +10,21 @@ function round(num) {
     return comp >= 0.5 ? num > 0 ? checker + 1 : checker - 1 : checker;
 }
 function ceil(num) {
+    if (Number.isInteger(num)){
+        return num
+    }
     return getInteger(num) < 0 ? getInteger(num) + 1 : getInteger(num)
 }
 function floor(num) {
+     if (Number.isInteger(num)){
+        return num
+    }
     return getInteger(num) < 0 ? getInteger(num) - 1 : getInteger(num)
 }
 function trunc(num) {
+     if (Number.isInteger(num)){
+        return num
+    }
     return getInteger(num)
 }
 function getInteger(num){
