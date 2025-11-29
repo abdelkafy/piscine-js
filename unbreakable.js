@@ -14,9 +14,7 @@ function split(str, splitter) {
                 arr.push('')
             }
           i=i+splitter.length-1
-          count+=splitter.length-1
-         
-            
+          
         }
         if (i == str.length - 1){
           
@@ -34,5 +32,3 @@ function join(arr, joiner) {
     }
     return str
 }
-
-console.log(split('rrrr', 'rr'));
