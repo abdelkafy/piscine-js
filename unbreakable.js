@@ -13,10 +13,14 @@ function split(str, splitter) {
             if (i==str.length - 1){
                 arr.push('')
             }
-            continue
-        } else if (i == str.length - 1){
+          i=i+splitter.length-1
+          count+=splitter.length
+         
+            
+        }
+        if (i == str.length - 1){
           
-            console.log('ddd');
+          
                 arr.push(str.slice(count,str.length))
             
         }
@@ -31,3 +35,4 @@ function join(arr, joiner) {
     return str
 }
 
+console.log(split('rrrr', 'rr'));
