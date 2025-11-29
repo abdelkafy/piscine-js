@@ -11,4 +11,3 @@ function get(src, path) {
 
     return src[key]
 }
-console.log(get({ nested: { key: 'value' } }, 'nx.nx'));
