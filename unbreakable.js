@@ -10,12 +10,15 @@ function split(str, splitter) {
         if (str.slice(i,i+splitter.length) == splitter) {
             arr.push(str.slice(count, i))
             count = i +splitter.length
-        
-            continue
-        } else {
-            if (i == str.length - 1) {
-                arr.push(str[str.length-1])
+            if (i==str.length - 1){
+                arr.push('')
             }
+            continue
+        } else if (i == str.length - 1){
+          
+            console.log('ddd');
+                arr.push(str.slice(count,str.length))
+            
         }
     }
     return arr
@@ -27,3 +30,4 @@ function join(arr, joiner) {
     }
     return str
 }
+
