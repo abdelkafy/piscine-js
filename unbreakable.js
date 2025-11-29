@@ -15,13 +15,10 @@ function split(str, splitter) {
           
         }
         if (i == str.length - 1){
-          
-          
                 arr.push(str.slice(count,str.length))
-            
         }
     }
-    return arr
+    return str.length==0?['']:arr
 }
 function join(arr, joiner) {
     let str = ""
