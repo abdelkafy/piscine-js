@@ -8,14 +8,14 @@ function findExpression(num){
     if (num%2==0){
         let bytwo=findExpression(num/2)
         if (bytwo!=undefined){
-            return bytwo+' *2'
+            return bytwo+' '+mul2
         }
     }
     let byfour= findExpression(num-4)
     if (byfour!=undefined){
-        return byfour+' +4'
+        return byfour+' '+add4
     }
     
    
 }
-console.log(findExpression(24));
+
