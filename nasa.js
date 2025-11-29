@@ -1,16 +1,15 @@
 function nasa(num){
-if (num%3===0){
-    return "NA"
+if (num==1){
+ return "1"
+}
+if  (num%3===0 &&num%5===0){
+    return nasa(num-1)+" NASA"
 }else if(num%5===0){
-    return "SA"
-}else if (num%3===0 &&num%5===0){
- return "NASA"
+    return nasa(num-1)+" SA"
+}else if (num%3==0){
+ return nasa(num-1)+" NA"
+}else {
+    return nasa(num-1)+(" "+num)
 }
-    let res=""
-    for (let i=1;i<num;i++){
-        res=res+(""+i)+" "
-    }
-    res+=(""+num)
-    return res
-
 }
+console.log(nasa(15));
