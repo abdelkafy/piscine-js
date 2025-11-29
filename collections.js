@@ -34,5 +34,5 @@ function strToObj(str){
 function superTypeOf(typed){
     let type = (Object.prototype.toString.call(typed).split(" "))[1]
     let result=(type.slice(0,type.length-1))
-    return result.toLowerCase()
+    return result=='Null' || result=='Undefined' ? result.toLowerCase() : result;
 }
