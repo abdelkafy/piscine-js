@@ -23,6 +23,10 @@ function split(str, splitter) {
 function join(arr, joiner) {
     let str = ""
     for (let i = 0; i < arr.length; i++) {
+        if (i==0){
+            str+=arr[i]
+            continue
+        }
         str = str + joiner + arr[i]
     }
     return str
