@@ -1,7 +1,7 @@
 function arrToSet(arr){
     return new Set(arr)
 }
-function arrToSrt(arr){
+function arrToStr(arr){
     return arr.Join("")
 }
 function setToArr(set){
