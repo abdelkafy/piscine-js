@@ -2,17 +2,21 @@ function split(str, splitter) {
     let arr = []
     let count = 0
     for (let i = 0; i < str.length; i++) {
+        if (splitter==""){
+             arr.push(str[i])
+             continue
+        }
         if (str[i] == splitter) {
             arr.push(str.slice(count, i))
             count = i + 1
             continue
         } else {
             if (i == str.length - 1) {
-                arr.push(str.slice(count, i))
+                arr.push(str[str.length-1])
             }
         }
     }
-    return join(arr, "")
+    return arr
 }
 function join(arr, joiner) {
     let str = ""
@@ -21,3 +25,4 @@ function join(arr, joiner) {
     }
     return str
 }
+console.log(split('zzzd',""))
