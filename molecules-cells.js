@@ -14,6 +14,7 @@ function RNA(str) {
     return res
 }
 function DNA(str) {
+    let res = ""
     for (let i = 0; i < str.length; i++) {
         if (str[i] == "U") {
             res += "A"
@@ -27,3 +28,4 @@ function DNA(str) {
     }
     return res
 }
+console.log(RNA(DNA('AUCG')));
