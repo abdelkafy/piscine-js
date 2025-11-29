@@ -33,5 +33,7 @@ function strToObj(str){
 }
 function superTypeOf(typed){
     let type = (Object.prototype.toString.call(typed).split(" "))[1]
-    return type.slice(0,type.length-1).toLowerCase
+    result=(type.slice(0,type.length-1))
+    return result.toLowerCase()
 }
+console.log(superTypeOf('ff'));
