@@ -31,5 +31,3 @@ function join(arr, joiner) {
     return str
 }
 
-console.log(split('rrrr', 'rr'));
-console.log("rrrr",'rr')
