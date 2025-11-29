@@ -14,7 +14,7 @@ function split(str, splitter) {
                 arr.push('')
             }
           i=i+splitter.length-1
-          count+=splitter.length
+          count+=splitter.length-1
          
             
         }
