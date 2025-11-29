@@ -1,28 +1,7 @@
 function pyramid(str, bar) {
-    let res = ""
-    let deep = bar
-    while (deep > 0) {
-        let co = 0
-        let flag = false
-        for (let i = 0; i < (bar * 2 - deep) * str.length; i++) {
-            if (co == bar - deep + (bar-deep+1)) {
-                break
-            }
-            if (i + 1 == deep*str.length -1) {
-                flag = true
-            }
-            if (flag) {
-                res += str
-                co++
-            } else {
-                res += " "
-            }
-        }
-        if (deep == 1) {
-            return res
-        }
-        res += "\n"
-        deep--
+    let result=""
+    for (let i=1;i<=bar;i++){
+        result+=' '.repeat((bar-i)*str.length)+str.repeat(i*2-1)+"\n"
     }
+    return result.slice(0,-1)
 }
-
