@@ -3,12 +3,14 @@ function split(str, splitter) {
     let count = 0
     for (let i = 0; i < str.length; i++) {
         if (splitter==""){
-             arr.push(str[i])
-             continue
+         arr.push(str[i])
+         continue
         }
-        if (str[i] == splitter) {
+      
+        if (str.slice(i,i+splitter.length) == splitter) {
             arr.push(str.slice(count, i))
-            count = i + 1
+            count = i +splitter.length
+        
             continue
         } else {
             if (i == str.length - 1) {
@@ -25,4 +27,3 @@ function join(arr, joiner) {
     }
     return str
 }
-console.log(split('zzzd',""))
