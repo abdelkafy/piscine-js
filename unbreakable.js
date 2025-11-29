@@ -10,9 +10,7 @@ function split(str, splitter) {
         if (str.slice(i,i+splitter.length) == splitter) {
             arr.push(str.slice(count, i))
             count = i +splitter.length
-            if (i==str.length - 1){
-                arr.push('')
-            }
+            
           i=i+splitter.length-1
           
         }
@@ -32,3 +30,6 @@ function join(arr, joiner) {
     }
     return str
 }
+
+console.log(split('rrrr', 'rr'));
+console.log("rrrr",'rr')
