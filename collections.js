@@ -36,4 +36,3 @@ function superTypeOf(typed){
     result=(type.slice(0,type.length-1))
     return result.toLowerCase()
 }
-console.log(superTypeOf('ff'));
