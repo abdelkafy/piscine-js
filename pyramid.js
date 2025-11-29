@@ -22,3 +22,4 @@ function pyramid(str,bar){
         deep--
     }
 }
+
