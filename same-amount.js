@@ -13,7 +13,5 @@ function sameAmount(str, reg1, reg2) {
         let index2 = str2.match(reg2)["index"]
         str2 = str2.slice(index2 + 1)
     }
-
-
     return arr1 && arr2 ? arr1.length === arr2.length : false
 }
