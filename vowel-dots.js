@@ -1,5 +1,5 @@
 function vowelDots(str){
-    reg =/[^aeiou]+[aeiou]/g
+    let vowels =/[^aeiou]+[aeiou]/g
     return (str.match(reg)).join(".")+"."
 }
 
