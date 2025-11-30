@@ -1,6 +1,4 @@
-const vowels =/[^aeiou]+[aeiou]/g
+const vowels =/[^aeiou]*[aeiou]/g
 function vowelDots(str){
-    return (str.match(reg)).join(".")+"."
+    return (str.match(vowels))?str.match(vowels).join(".")+".":str
 }
-
-
