@@ -1,5 +1,4 @@
-const vowels =/(?<=[aeiou]).{0}/g
+const vowels =/(?<=[AEIOUaeiou]).{0}/g
 function vowelDots(str){
     return str.replace(vowels,".")
 }
-
