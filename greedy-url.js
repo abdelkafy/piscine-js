@@ -1,7 +1,7 @@
 const geturl=/http(s?):\/\/[^\/\s]+\.[^\/]+[^\s]+/g
 const greedyquery=/http(s?):\/\/[^\/\s]+\.[^\/]+([^\s]+&){2}[^\s]+/g
 const notSoGreedy=//
-function getUrl(str){
+function getURL(str){
     return str.match(geturl)?str.match(geturl):[]
 }
 function greedyQuery(str){
