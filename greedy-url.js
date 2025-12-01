@@ -10,3 +10,4 @@ function greedyQuery(str){
 function notSoGreedy(str){
     return str.match(greedyquery)?str.match(greedyquery):[]
 }
+
