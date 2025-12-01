@@ -1,6 +1,6 @@
 const geturl=/http(s?):\/\/[^\s\/]+[^\s]+/g
 //test   http(s?):\/\/[^\s\/]+[^\s]+
-const greedyquery=/http(s?):\/\/[^s\]+\/([^\s\.]+&){3,}[^\s\.]+/g
+const greedyquery=/http(s?):\/\/[^s\.]+\/([^\s\.]+&){3,}[^\s\.]+/g
 function getURL(str){
     return str.match(geturl)?str.match(geturl):[]
 }
