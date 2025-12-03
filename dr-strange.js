@@ -9,6 +9,7 @@ function timeTravel(dateInput) {
     dateInput.date.setHours(dateInput.hour)
     dateInput.date.setMinutes(dateInput.minute)
     dateInput.date.setSeconds(dateInput.second)
+    return dateInput
 }
 const daysOfWeek = [
     "Monday",
