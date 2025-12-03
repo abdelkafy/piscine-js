@@ -4,3 +4,23 @@ function isValid(date){
     }
     return false
 }
+
+
+function isAfter(date1,dat2){
+    if (isValid(date1)&&isValid(dat2)){
+        return date1>dat2
+    }
+    return false
+}
+function isBefore(date1,dat2){
+    return !isAfter(date1,dat2)
+}
+function isFuture(date){
+    if (isValid(date)){
+        return date> new Date.now()
+    }
+    return false
+}
+function isPast(date){
+    return !isFuture(date)
+}
