@@ -21,3 +21,4 @@ function firstDayWeek(week, year) {
     return day + '-' + month + '-' + stryear
 
 }
+console.log(firstDayWeek(1, '1000'));
