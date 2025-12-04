@@ -8,6 +8,7 @@ function isLeapYear(date) {
     return date.getFullYear() % 400 == 0 || (date.getFullYear() % 4 == 0 && date.getFullYear() % 100 !== 0)
 }
 function isLastDayOfMonth(date) {
-    let day = date.getDate()
-    return day + 1 == 1
+    let day = date.getTime()
+    
+    return date.getDate(date.setTime(day+24*60*60*1000)) === 1
 }
