@@ -12,7 +12,7 @@ function firstDayWeek(week, year) {
     let date = new Date(stryear + "-01-01")
     let startDay=date.getDay()
     if (startDay>0&&week==1){
-        return stryear+"-01-01"
+        return "01-01-"+stryear
     }
     let weekMilliSeconds = 7 * 24 * 60 * 60 * 1000 * (week-1) 
     date.setTime(date.getTime() + weekMilliSeconds -((startDay) * 24 * 60 * 60 * 1000) )
