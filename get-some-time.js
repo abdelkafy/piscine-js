@@ -10,7 +10,7 @@ function firstDayWeek(week, year) {
         return '01-01-'+stryear
     }
     let date = new Date(stryear + "-01-01")
-    let weekMilliSeconds = 7 * 24 * 60 * 60 * 1000 * week
+    let weekMilliSeconds = 7 * 24 * 60 * 60 * 1000 * week-1
     date.setTime(date.getTime() + weekMilliSeconds)
     let datestr = date.toISOString()
     let monthAndDay = datestr.slice(5, 10)
