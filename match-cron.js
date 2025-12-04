@@ -1,5 +1,5 @@
 function matchCron(str,date){
-    strdate= new Date(str)
+    let strdate= new Date(str)
     if (isNaN(strdate)){
         return false
     }
