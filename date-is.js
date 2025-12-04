@@ -20,9 +20,8 @@ function isBefore(date1, dat2) {
     return false
 }
 function isFuture(date) {
-    let now=new Date
     if (isValid(date)) {
-        return date >now.now() 
+        return date > Date.now() 
     }
     return false
 }
