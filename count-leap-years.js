@@ -1,4 +1,11 @@
 function countLeapYears(date){
     let year=date.getFullYear()
-    return year/4
+    let count =0
+    while (year>1){
+        year--
+        if (year%400===0 || (year%4===0 && year%100!==0)){
+            count++
+        }
+    }
+    return count
 }
