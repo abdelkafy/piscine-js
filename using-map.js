@@ -7,13 +7,11 @@ function upperCasingStates(arr) {
 function fahrenheitToCelsius(arr) {
     let reg=/(-?)\d+/
    let farnumbers=arr.map((far)=>far.match(reg))
-   console.log(farnumbers);
-   
    let celnum= farnumbers.map((far) => Math.floor( far = (far[0] - 32) / (9 / 5)))
    return celnum.map((cel)=>cel+="°C")
 }
 function trimTemp(arr) {
-    return arr.map((elem) => elem['temperature'].trim())
+    return arr.map((elem) =>elem['temperature']= (elem['temperature'].split(" ")).join(""))
 }
 function tempForecasts(arr) {
     return arr.map((elem) => ( fahrenheitToCelsius([elem["temperature"]])[0]+ "elsius in " + elem["city"] + ", " + elem["state"]))
