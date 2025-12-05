@@ -14,5 +14,5 @@ function trimTemp(arr) {
     return arr.map((elem) => { return { ...elem, temperature: (elem['temperature'].split(" ")).join("") } })
 }
 function tempForecasts(arr) {
-    return arr.map((elem) => (fahrenheitToCelsius([elem["temperature"]])[0] + "elsius in " + elem["city"] + ", " + elem["state"]))
+    return arr.map((elem) => (fahrenheitToCelsius([elem["temperature"]])[0] + "elsius in " + elem["city"] + ", " + upperCasingStates([elem["state"]]).join("")))
 }
