@@ -1,6 +1,6 @@
 function every(arr, func) {
     for (let index = 0; index < arr.length; index++) {
-        if (!func(arr[index]), index, arr) {
+        if (!func(arr[index], index, arr)) {
             return false
         }
 
@@ -9,7 +9,7 @@ function every(arr, func) {
 }
 function some(arr, func) {
     for (let index = 0; index < arr.length; index++) {
-        if (func(arr[index]), index, arr) {
+        if (func(arr[index], index, arr)) {
             return true
         }
 
