@@ -2,7 +2,7 @@ function citiesOnly(arr) {
     return arr.map((obj) => obj["city"])
 }
 function upperCasingStates(arr) {
-    return arr.map((elem) =>(elem.split(" ")).map((substr)=>substr[0].toUpperCase()+substr.slice(1)))
+    return arr.map((elem) =>((elem.split(" ")).map((substr)=>substr[0].toUpperCase()+substr.slice(1))).join(" "))
 }
 function fahrenheitToCelsius(arr) {
     let reg=/\d+/
