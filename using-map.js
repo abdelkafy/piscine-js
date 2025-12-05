@@ -5,9 +5,11 @@ function upperCasingStates(arr) {
     return arr.map((elem) =>((elem.split(" ")).map((substr)=>substr[0].toUpperCase()+substr.slice(1))).join(" "))
 }
 function fahrenheitToCelsius(arr) {
-    let reg=/\d+/
+    let reg=/(-?)\d+/
    let farnumbers=arr.map((far)=>far.match(reg))
-   let celnum= farnumbers.map((far) => Math.floor( far = (far - 32) / (9 / 5)))
+   console.log(farnumbers);
+   
+   let celnum= farnumbers.map((far) => Math.floor( far = (far[0] - 32) / (9 / 5)))
    return celnum.map((cel)=>cel+="°C")
 }
 function trimTemp(arr) {
