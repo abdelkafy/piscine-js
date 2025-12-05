@@ -16,6 +16,6 @@ function some(arr, func) {
     }
     return false
 }
-function none(arr, func) {
+function none(arr, func){
     return !some(arr, func)
 }
