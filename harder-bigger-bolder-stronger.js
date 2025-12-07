@@ -8,7 +8,7 @@ function generateLetters(){
        document.body.append(elem)
        elem.textContent=randomAlphabet
         elem.style.fontSize=(""+(10+index)+"px")
-        if (index>40){
+        if (index>40 && index<= 80){
             elem.style.fontWeight="400"
         }else if(index>80){
             elem.style.fontWeight="600"
