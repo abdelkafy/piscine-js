@@ -3,7 +3,7 @@ function build(amountOfBreaks) {
     let index = 1
     const id = setInterval(() => {
         let brick = document.createElement("div")
-        brick.id = "brick-" + (index + 1)
+        brick.id = "brick-" + (index)
         if ((index - 2) % 3 == 0) {
             brick.dataset.foundation = true
         }
