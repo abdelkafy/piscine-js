@@ -5,17 +5,17 @@ function getArchitects(){
     return [[...all],[...notall]]
 }
 function getClassical(){
-    const all=document.getElementsByClassName('a.classical')
+    const all=document.getElementsByClassName('classical')
     const notall=document.querySelectorAll('a:not(.classical)')
     return [[...all],[...notall]]
 }
 function getActive(){
-const all=document.getElementsByClassName('a.classical.active')
-    const notall=document.querySelectorAll('a.classical:not(.active)')
+const all=document.getElementsByClassName('active')
+    const notall=document.querySelectorAll('.classical:not(.active)')
     return [[...all],[...notall]]
 }
 function getBonannoPisano(){
     const bonano=document.getElementById("BonannoPisano")
-    const notall=document.querySelectorAll('a.classical.active:not(#BonannoPisano)')
+    const notall=document.querySelectorAll('.active:not(#BonannoPisano)')
     return [bonano,[...notall]]
 }
