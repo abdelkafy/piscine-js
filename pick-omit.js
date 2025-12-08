@@ -17,7 +17,7 @@ function omit(obj,str){
      let newObj = {}
     for (let key in obj) {
         if (typeof str == "string") {
-            if (!key == str) {
+            if (!(key == str)) {
                 newObj[key] = obj[key]
             }
         } else {
