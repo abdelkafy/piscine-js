@@ -13,7 +13,7 @@ function pick(obj, str) {
     }
     return newObj
 }
-function omit(obj){
+function omit(obj,str){
      let newObj = {}
     for (let key in obj) {
         if (typeof str == "string") {
