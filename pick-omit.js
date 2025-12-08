@@ -13,16 +13,17 @@ function pick(obj, str) {
     }
     return newObj
 }
-function omit(obj,str){
-     let newObj = {}
-    for (let key in obj) {
+function omit(obj, str) {
+    let newObj = {}
+    let keys = Object.keys(obj)
+    for (let i = 0; i < keys.length; i++) {
         if (typeof str == "string") {
-            if (!(key == str)) {
-                newObj[key] = obj[key]
+            if (!(keys[i] == str)) {
+                newObj[keys[i]] = obj[keys[i]]
             }
         } else {
-            if (!str.includes(key)) {
-                newObj[key] = obj[key]
+            if (!str.includes(keys[i])) {
+                newObj[keys[i]] = obj[keys[i]]
             }
         }
     }
