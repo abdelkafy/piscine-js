@@ -5,8 +5,6 @@ function mapEntries(obj, funct) {
         const key = keys[index];
         let arr = [key, obj[key]]
         let newKey = funct(arr)
-        console.log(newKey);
-
         newObj[newKey[0]] = newKey[1]
     }
     return newObj
@@ -36,9 +34,10 @@ function reduceEntries(obj, funct, acc) {
     }
     return acc
 }
+
 function totalCalories(obj){
     const func = (acc,all)=>{
-       return acc+(nutritionDB[all[0]]["calories"]*all[1])/100 
+       return +(acc+(nutritionDB[all[0]]["calories"]*all[1])/100).toFixed(1) 
     }
     return reduceEntries(obj,func,0)
 }
@@ -52,9 +51,17 @@ function lowCarbs(obj){
 }
 
 
-function cartTotal(){
-     const func = (all)=>{
-       return ( nutritionDB[all[0]]["carbs"]*all[1]/100 )<50
+function cartTotal(obj){
+    let newObj={}
+    let keys=Object.keys(obj)
+    for (let index = 0; index < keys.length; index++) {
+        const element = keys[index];
+        const func = (all)=>{
+          return ([all[0],+(all[1]*obj[element]/100).toFixed(3)])
+       }  
+       newObj[element]= mapEntries(nutritionDB[element],func)
     }
-    return filterEntries(obj,func,0)
+    return newObj
 }
+
+
