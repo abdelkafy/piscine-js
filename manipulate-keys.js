@@ -14,7 +14,7 @@ function filterKeys(obj, funct) {
     for (let index = 0; index < keys.length; index++) {
         const key = keys[index];
         if (funct(key, index, obj)) {
-            newObj[newKey] = obj[key]
+            newObj[key] = obj[key]
         }
     }
     return newObj
