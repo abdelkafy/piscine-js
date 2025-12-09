@@ -4,7 +4,6 @@ function fusion(obj1, obj2) {
     for (let index1 = 0; index1 < keys1.length; index1++) {
         for (let index2 = 0; index2 < keys2.length; index2++) {
             const element = keys2[index2];
-            
             if (obj1[element]===undefined){
                 obj1[element]=obj2[element]
                 continue
