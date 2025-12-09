@@ -19,8 +19,12 @@ function filterKeys(obj, funct) {
     }
     return newObj
 }
-function reduceKeys(obj, funct, acc = 0) {
+function reduceKeys(obj, funct, acc) {
     let keys = Object.keys(obj)
+    if (acc===undefined){
+        acc=keys[0]
+        keys.splice(0,1)
+    }
     for (let index = 0; index < keys.length; index++) {
         const key = keys[index];
         acc = funct(acc, key)
