@@ -5,10 +5,6 @@ function defaultCurry(obj1) {
             const element = obj1[key];
             if (obj2[key] === undefined) {
                 newObj[key] = element
-                console.log(
-                    'fff'
-                );
-                
             } else {
                 newObj[key] = obj2[key]
             }
@@ -35,4 +31,32 @@ function mapCurry(func) {
         return newObj
     }
 }
-console.log(defaultCurry({ http: 403 })({}));
+function reduceCurry(funct) {
+    return function (obj) {
+        let keys = Object.keys(obj)
+        if (acc === undefined) {
+            acc = [keys[0], obj[keys[0]]]
+            keys.splice(0, 1)
+        }
+        for (let index = 0; index < keys.length; index++) {
+            const key = keys[index];
+            let arr = [key, obj[key]]
+            acc = funct(acc, arr)
+        }
+        return acc
+    }
+}
+function filterCurry(funct) {
+    return function (obj) {
+        let newObj = {}
+        let keys = Object.keys(obj)
+        for (let index = 0; index < keys.length; index++) {
+            const key = keys[index];
+            let arr = [key, obj[key]]
+            if (funct(arr)) {
+                newObj[key] = obj[key]
+            }
+        }
+        return newObj
+    }
+}
