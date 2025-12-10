@@ -93,7 +93,8 @@ function filterForce(obj){
     return newObj
 }
 function mapAverage(obj){
-
+    return mapCurry(([k, v]) => { v["averageScore"]=(v["shootingScore"]+v["pilotingScore"])/2;
+        return [k,v]})(obj)
 }
 // prettier-ignore
 // const personnel = {
@@ -103,4 +104,4 @@ function mapAverage(obj){
 //     ezraBridger: { id: 15, pilotingScore: 43, shootingScore: 67, isForceUser: true },
 //     calebDume: { id: 11, pilotingScore: 71, shootingScore: 85, isForceUser: true },
 // }
-console.log(filterForce(personnel))
+// console.log(filterForce(personnel))
