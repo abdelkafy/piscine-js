@@ -32,7 +32,7 @@ function mapCurry(func) {
     }
 }
 function reduceCurry(funct) {
-    return function (obj,acc) {
+    return function (obj, acc) {
         let keys = Object.keys(obj)
         if (acc === undefined) {
             acc = [keys[0], obj[keys[0]]]
@@ -41,7 +41,7 @@ function reduceCurry(funct) {
         for (let index = 0; index < keys.length; index++) {
             const key = keys[index];
             let arr = [key, obj[key]]
-            acc = funct(acc, arr)
+            acc = funct(acc, arr, obj)
         }
         return acc
     }
@@ -60,18 +60,33 @@ function filterCurry(funct) {
         return newObj
     }
 }
-function reduceScore(obj,acc){
+function reduceScore(obj, acc) {
     let keys = Object.keys(obj)
-    if (acc===undefined) {
-        acc=reduceCurry(((acc,[key,value])=>{if (key==="pilotingScore" ||key==="shootingScore") {
-            return acc+value
-        }}))(obj[keys[0]],0)
+    if (acc === undefined) {
+        acc = reduceCurry(((acc, [key, value]) => {
+            if (key === "pilotingScore" || key === "shootingScore") {
+                return acc + value
+            }
+        }))(obj[keys[0]], 0)
     }
     for (let keyIndex = 0; keyIndex < keys.length; keyIndex++) {
         const element = keys[keyIndex];
-        acc=reduceCurry(((acc,[key,value])=>{if (key==="pilotingScore" ||key==="shootingScore") {
-            return acc+value
-        }}))(obj[keys[keyIndex]],0)
-    }
-}
+        console.log(obj[keys[keyIndex]], acc);
+        acc = reduceCurry((acc, [k, v], obj) => { if ((k === "pilotingScore" || k === "shootingScore") && (obj["isForceUser"] === true)) { return v + acc } else { return acc } })(obj[keys[keyIndex]], acc)
+        console.log(acc);
 
+    }
+    return acc
+}
+function filterForce(){
+    
+}
+// prettier-ignore
+const personnel = {
+    lukeSkywalker: { id: 5, pilotingScore: 98, shootingScore: 56, isForceUser: true },
+    sabineWren: { id: 82, pilotingScore: 73, shootingScore: 99, isForceUser: false },
+    zebOrellios: { id: 22, pilotingScore: 20, shootingScore: 59, isForceUser: false },
+    ezraBridger: { id: 15, pilotingScore: 43, shootingScore: 67, isForceUser: true },
+    calebDume: { id: 11, pilotingScore: 71, shootingScore: 85, isForceUser: true },
+}
+console.log(reduceScore(personnel, 0))
