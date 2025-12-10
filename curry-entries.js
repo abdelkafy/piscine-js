@@ -78,8 +78,14 @@ function reduceScore(obj, acc) {
     }
     return acc
 }
-function filterForce(){
-    
+function filterForce(obj){
+     let keys = Object.keys(obj)
+     let newObj={}
+    for (let keyIndex = 0; keyIndex < keys.length; keyIndex++) {
+        const element = keys[keyIndex];
+        newObj[keys[keyIndex]] = filterCurry(([k, v], obj) => { if ((obj["isForceUser"] === true)&& k==="shootingScores") { return v>=80 } })(obj[keys[keyIndex]], acc)
+    }
+    return acc
 }
 // prettier-ignore
 // const personnel = {
