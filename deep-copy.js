@@ -20,5 +20,6 @@ function deepCopy(elem) {
                 copy[key] = element
             }
         }
+        return copy
     }
 }
