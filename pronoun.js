@@ -9,12 +9,12 @@ function pronoun(str) {
                 objRes[element.toLowerCase()].count = 1
                 objRes[element.toLowerCase()].word = []
                 if (!["i", "you", "he", "she", "it", "they", "we"].includes(arr[index + 1])) {
-                    objRes[element.toLowerCase()].word = [arr[index + 1]]
+                    objRes[element.toLowerCase()].word = [arr[index + 1].replace(/,|\./,"")]
                 }
             } else {
                 objRes[element.toLowerCase()].count++
                 if (index != arr.length - 1 && !objRes[element.toLowerCase()].word.includes(arr[index + 1]) && !["i", "you", "he", "she", "it", "they", "we"].includes(arr[index + 1])) {
-                    objRes[element.toLowerCase()].word.push(arr[index + 1])
+                    objRes[element.toLowerCase()].word.push(arr[index + 1].replace(/,|\./,""))
                 }
             }
 
