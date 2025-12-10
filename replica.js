@@ -5,7 +5,7 @@ function replica(targetObj, ...objects) {
             const value = element[key];
 
             if (Object.prototype.toString.call(value) == '[object Object]' ) {
-               if (targetObj[key]!==undefined) {
+               if (targetObj[key]!==undefined && Object.prototype.toString.call(targetObj[key]) == '[object Object]') {
                 replica(targetObj[key], value)
                }else{
                    replica(targetObj, value)
