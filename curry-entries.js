@@ -53,7 +53,9 @@ function filterCurry(funct) {
         for (let index = 0; index < keys.length; index++) {
             const key = keys[index];
             let arr = [key, obj[key]]
-            if (funct(arr)) {
+           
+            
+            if (funct(arr,obj)) {
                 newObj[key] = obj[key]
             }
         }
@@ -71,9 +73,8 @@ function reduceScore(obj, acc) {
     }
     for (let keyIndex = 0; keyIndex < keys.length; keyIndex++) {
         const element = keys[keyIndex];
-        console.log(obj[keys[keyIndex]], acc);
         acc = reduceCurry((acc, [k, v], obj) => { if ((k === "pilotingScore" || k === "shootingScore") && (obj["isForceUser"] === true)) { return v + acc } else { return acc } })(obj[keys[keyIndex]], acc)
-        console.log(acc);
+        
 
     }
     return acc
@@ -83,9 +84,16 @@ function filterForce(obj){
      let newObj={}
     for (let keyIndex = 0; keyIndex < keys.length; keyIndex++) {
         const element = keys[keyIndex];
-        newObj[keys[keyIndex]] = filterCurry(([k, v], obj) => { if ((obj["isForceUser"] === true)&& k==="shootingScores") { return v>=80 } })(obj[keys[keyIndex]], acc)
+        let filterRes=filterCurry(([k, v], obj) => { return ((obj["isForceUser"] === true)&& obj["shootingScore"]>=80)})(obj[element])
+       if (filterRes["shootingScore"]!==undefined) {
+        newObj[keys[keyIndex]]=filterRes
+       }
+        
     }
-    return acc
+    return newObj
+}
+function mapAverage(obj){
+
 }
 // prettier-ignore
 // const personnel = {
@@ -95,4 +103,4 @@ function filterForce(obj){
 //     ezraBridger: { id: 15, pilotingScore: 43, shootingScore: 67, isForceUser: true },
 //     calebDume: { id: 11, pilotingScore: 71, shootingScore: 85, isForceUser: true },
 // }
-console.log(reduceScore(personnel, 0))
+console.log(filterForce(personnel))
