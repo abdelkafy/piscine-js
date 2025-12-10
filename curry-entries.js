@@ -60,3 +60,18 @@ function filterCurry(funct) {
         return newObj
     }
 }
+function reduceScore(obj,acc){
+    let keys = Object.keys(obj)
+    if (acc===undefined) {
+        acc=reduceCurry(((acc,[key,value])=>{if (key==="pilotingScore" ||key==="shootingScore") {
+            return acc+value
+        }}))(obj[keys[0]],0)
+    }
+    for (let keyIndex = 0; keyIndex < keys.length; keyIndex++) {
+        const element = keys[keyIndex];
+        acc=reduceCurry(((acc,[key,value])=>{if (key==="pilotingScore" ||key==="shootingScore") {
+            return acc+value
+        }}))(obj[keys[keyIndex]],0)
+    }
+}
+
