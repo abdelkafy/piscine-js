@@ -3,8 +3,7 @@ function replica(targetObj,...objects){
             const element = objects[index];
             for (const key in element) {
                 const value = element[key];
-                if (typeof value == '[object Object]' || Array.isArray(value)){
-                    console.log(value);
+                if (typeof value == '[object Object]' ){
                     
                     replica(targetObj,value)
                 }else{
@@ -20,3 +19,4 @@ console.log( replica(
       Object.freeze({ author: 'Rich' })
     ));
 console.log(replica({ con: console.log }, { reg: /hello/ }));
+console.log(replica({ a: 2 }, { a: [4] }).a);
