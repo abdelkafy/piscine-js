@@ -22,5 +22,5 @@ function pronoun(str) {
     }
     return objRes
 }
-console.log(pronoun('we will rock you'));
+// console.log(pronoun('we will rock you'));
 
