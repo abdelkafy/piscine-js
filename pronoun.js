@@ -8,7 +8,7 @@ function pronoun(str) {
                 objRes[element.toLowerCase()] = {}
                 objRes[element.toLowerCase()].count = 1
                 objRes[element.toLowerCase()].word = []
-                if (!["i", "you", "he", "she", "it", "they", "we"].includes(arr[index + 1])) {
+                if (!["i", "you", "he", "she", "it", "they", "we"].includes(arr[index + 1])&& index!== arr.length-1) {
                     objRes[element.toLowerCase()].word = [arr[index + 1].replace(/,|\./,"")]
                 }
             } else {
@@ -22,5 +22,5 @@ function pronoun(str) {
     }
     return objRes
 }
-console.log(pronoun('I buy,\ni to,\nYOU buy,\nit have,\nIt buys,\nit is,\nyou go'));
+console.log(pronoun('we will rock you'));
 
