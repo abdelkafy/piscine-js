@@ -32,7 +32,7 @@ function mapCurry(func) {
     }
 }
 function reduceCurry(funct) {
-    return function (obj) {
+    return function (obj,acc) {
         let keys = Object.keys(obj)
         if (acc === undefined) {
             acc = [keys[0], obj[keys[0]]]
