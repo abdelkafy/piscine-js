@@ -3,8 +3,12 @@ function defaultCurry(obj1) {
         let newObj = {}
         for (const key in obj1) {
             const element = obj1[key];
-            if (obj2[key] != undefined) {
+            if (obj2[key] === undefined) {
                 newObj[key] = element
+                console.log(
+                    'fff'
+                );
+                
             } else {
                 newObj[key] = obj2[key]
             }
@@ -31,3 +35,4 @@ function mapCurry(func) {
         return newObj
     }
 }
+console.log(defaultCurry({ http: 403 })({}));
