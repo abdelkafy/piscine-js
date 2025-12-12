@@ -4,7 +4,6 @@ function flags(obj) {
     for (const key in obj) {
         const element = obj[key];
         if (key === "help") {
-            flag=true
             for (let index = 0; index < element.length; index++) {
                 const ele = element[index];
                 if (obj[ele]) {
