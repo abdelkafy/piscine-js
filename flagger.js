@@ -1,5 +1,5 @@
 function flags(obj){
-    let newObj={}
+    let newObj={alias: { h: 'help' }, description: ''}
     for (const key in obj) {
         const element = obj[key];
         if (key=="help") {
@@ -19,3 +19,4 @@ console.log(flags({
   divide: 'divides the values',
   help: ['divide']
 }));
+console.log(flags({}));
