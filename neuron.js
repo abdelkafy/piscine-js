@@ -9,12 +9,13 @@ function neuron(arr) {
         let questionKey = question.replaceAll(/\!|\?/g, "")
         questionKey =(questionKey.replaceAll(" ", "_")).toLowerCase()
         let orderType = (orderPhase.split(':')[0]).toLowerCase()
+        let orderTypeKey=orderType.slice(0,orderType.length-1)
         if (result[orderType]) {
             if (result[orderType][questionKey]) {
                 result[orderType][questionKey].responses.push(responsePhase.trim())
             } else {
                 result[orderType][questionKey] = {}
-            result[orderType][questionKey]["question"]=question
+            result[orderType][questionKey][orderTypeKey]=question
             result[orderType][questionKey]["responses"]=[]
 
                 result[orderType][questionKey].responses.push(responsePhase.trim())
@@ -24,7 +25,7 @@ function neuron(arr) {
             result[orderType] = {}
             result[orderType][questionKey] = {}
             result[orderType][questionKey] = {}
-            result[orderType][questionKey]["question"]=question
+            result[orderType][questionKey][orderTypeKey]=question
             result[orderType][questionKey]["responses"]=[]
 
             result[orderType][questionKey]["responses"].push(responsePhase.trim())
@@ -39,3 +40,4 @@ console.log(neuron([
   'Orders: shutdown! - Response: Yes Sr!',
   'Orders: Quote something! - Response: Pursue what catches your heart, not what catches your eyes.'
 ]));
+console.log(neuron(['Orders: shutdown please! - Response: no!']));
