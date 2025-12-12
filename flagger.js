@@ -26,14 +26,14 @@ function flags(obj) {
     }
     return newObj
 }
-console.log(flags({
-    multiply: 'multiply the values',
-    divide: 'divides the values',
-    help: ['divide']
-}));
-console.log(flags({}));
-console.log(flags({
-      invert: 'inverts and object',
-      'convert-map': 'converts the object to an array',
-      assign: 'uses the function assign - assign to target object',
-    }));
+// console.log(flags({
+//     multiply: 'multiply the values',
+//     divide: 'divides the values',
+//     help: ['divide']
+// }));
+// console.log(flags({}));
+// console.log(flags({
+//       invert: 'inverts and object',
+//       'convert-map': 'converts the object to an array',
+//       assign: 'uses the function assign - assign to target object',
+//     }));
