@@ -14,15 +14,16 @@ function opDebounce(func, timer = 1000, leading) {
     return function (...args) {
         if (id) {
             clearTimeout(id)
+            if (leading) {
+             return   
+            }
         }
         if (!leading) {
             id = setTimeout(() => {
                 func(...args)
             }, timer)
         } else {
-            if (id) {
-                clearTimeout(id)
-            } else {
+            if (!id) {
                 func(...args)
             }
         }
