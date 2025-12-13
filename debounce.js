@@ -5,7 +5,7 @@ function debounce(func, timer=1000) {
             clearTimeout(id)
         }
         id = setTimeout(() => {
-            func(args)
+            func(...args)
         }, timer)
     }
 }
