@@ -1,4 +1,4 @@
-function debounce(func, timer=1000) {
+function debounce(func, timer = 1000) {
     let id
     return function (...args) {
         if (id) {
@@ -9,7 +9,7 @@ function debounce(func, timer=1000) {
         }, timer)
     }
 }
-function opDebounce(func, timer=1000,leading) {
+function opDebounce(func, timer = 1000, leading) {
     let id
     return function (...args) {
         if (id) {
@@ -19,8 +19,12 @@ function opDebounce(func, timer=1000,leading) {
             id = setTimeout(() => {
                 func(...args)
             }, timer)
-        }else{
-            
+        } else {
+            if (id) {
+                clearTimeout(id)
+            } else {
+                func(...args)
+            }
         }
     }
 }
