@@ -10,22 +10,20 @@ function debounce(func, timer = 1000) {
     }
 }
 function opDebounce(func, timer = 1000, leading) {
+    if (!leading) {
+        return function () {
+            debounce(func, timer)
+            return
+        }
+    }
     let id
     return function (...args) {
         if (id) {
             clearTimeout(id)
-            if (leading) {
-             return   
-            }
+            id = setTimeout(() => { id = null }, timer)
+            return
         }
-        if (!leading) {
-            id = setTimeout(() => {
-                func(...args)
-            }, timer)
-        } else {
-            if (!id) {
-                func(...args)
-            }
-        }
+        func(...args)
+        id = setTimeout(() => { id = null }, timer)
     }
 }
