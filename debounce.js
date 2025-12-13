@@ -9,3 +9,18 @@ function debounce(func, timer=1000) {
         }, timer)
     }
 }
+function opDebounce(func, timer=1000,leading) {
+    let id
+    return function (...args) {
+        if (id) {
+            clearTimeout(id)
+        }
+        if (!leading) {
+            id = setTimeout(() => {
+                func(...args)
+            }, timer)
+        }else{
+            
+        }
+    }
+}
