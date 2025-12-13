@@ -1,7 +1,9 @@
-function debounce(func, timer) {
+function debounce(func, timer=1000) {
     let id
     return function (...args) {
-        clearTimeout(id)
+        if (id) {
+            clearTimeout(id)
+        }
         id = setTimeout(() => {
             func(args)
         }, timer)
