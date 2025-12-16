@@ -15,3 +15,4 @@ for (let index = 0; index < words.length; index++) {
         output += ' ';
     }
 }
+console.log(output);
