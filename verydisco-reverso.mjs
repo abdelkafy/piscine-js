@@ -1,7 +1,7 @@
 let fileName = process.argv[2]
 import { readFile } from 'node:fs/promises';
 try {
-    let input = await readFile(fileName, { signal });
+    let input = await readFile(fileName, "utf8");
     let words = input.split(' ');
     let output = '';
     for (let index = 0; index < words.length; index++) {
