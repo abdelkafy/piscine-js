@@ -9,7 +9,7 @@ try {
         await writeFile("cypher.txt",encodedString)
     }else{
         const decodedString = Buffer.from(fileContent, "base64").toString("utf-8")
-        await writeFile("cypher.txt",decodedString)
+        await writeFile("clear.txt",decodedString)
     }
 } catch (err) {
   console.error(err);
