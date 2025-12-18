@@ -3,7 +3,7 @@ let fileName=process.argv[2]
 let command=process.argv[3]
 
 try {
-     const fileContent = await readFile(fileName)
+     const fileContent = await readFile(fileName, "utf-8")
     if (command==="encode") {
         const encodedString = Buffer.from(fileContent, "utf-8").toString("base64")
         await writeFile("cypher.txt",encodedString)
