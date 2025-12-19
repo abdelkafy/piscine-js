@@ -2,7 +2,7 @@ import {createServer}from "http"
 import {readFile}from "fs/promises"
 import {join} from "path"
 createServer(async(r,w)=>{
-    w.setHeader("Content-type","application/json")
+    w.setHeader("Content-Type","application/json")
     try{
         w.end(await readFile(join("guests"+r.url.slice(1)+".json")))
         w.statusCode(200)
